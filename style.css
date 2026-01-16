@@ -1,0 +1,137 @@
+:root {
+    --bg-color: #0f0f13;
+    --text-color: #e0e0e0;
+    --primary-btn: #ffffff;
+    --primary-btn-text: #000000;
+    --font-main: 'Outfit', sans-serif;
+    --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    /* Clean look */
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+header h1 {
+    font-weight: 600;
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.03em;
+    background: linear-gradient(to right, #ffffff, #a0a0a0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+header p {
+    font-weight: 300;
+    opacity: 0.7;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+.palette-container {
+    display: flex;
+    height: 50vh;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--box-shadow);
+    transition: all 0.5s ease;
+}
+
+.color-box {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    /* Text at bottom */
+    padding-bottom: 3rem;
+    cursor: pointer;
+    transition: flex 0.4s ease, opacity 0.3s ease;
+    position: relative;
+    font-weight: 500;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.color-box:hover {
+    flex: 2;
+    /* Expand on hover */
+}
+
+.color-box span {
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.color-box:hover span {
+    opacity: 1;
+    font-weight: 600;
+}
+
+.controls {
+    margin-top: 1rem;
+}
+
+.btn-primary {
+    background-color: var(--primary-btn);
+    color: var(--primary-btn-text);
+    border: none;
+    padding: 1rem 2.5rem;
+    font-size: 1rem;
+    font-family: var(--font-main);
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    .palette-container {
+        flex-direction: column;
+        height: 70vh;
+    }
+
+    .color-box {
+        align-items: center;
+        /* Center text in column mode */
+        padding-bottom: 0;
+        width: 100%;
+    }
+}
